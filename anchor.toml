@@ -1,0 +1,10 @@
+[lcl-host]
+realm-apid = 'localhost'
+
+[org]
+apid = 'alywheng27'
+
+[service]
+apid = 'nextjs15_stripe'
+category = 'javascript'
+cert-style = 'acme'
