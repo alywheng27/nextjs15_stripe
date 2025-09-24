@@ -9,7 +9,7 @@ import getStripePublishableKey from "@/lib/getStripeKey";
 
 const publishableKey = getStripePublishableKey();
 if (publishableKey === undefined) {
-  throw new Error("STRIPE_PUBLISHABLE_KEY is not defined");
+  throw new Error("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is not defined");
 }
 
 const stripePromise = loadStripe(publishableKey);
