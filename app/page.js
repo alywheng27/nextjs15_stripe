@@ -5,14 +5,14 @@ import { loadStripe } from "@stripe/stripe-js";
 
 import Checkout from "@/components/Checkout";
 import convertToSubcurrency from "@/lib/convertToSubcurrency";
+import getStripePublishableKey from "@/lib/getStripeKey";
 
-if (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY === undefined) {
-  throw new Error("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is not defined");
+const publishableKey = getStripePublishableKey();
+if (publishableKey === undefined) {
+  throw new Error("STRIPE_PUBLISHABLE_KEY is not defined");
 }
 
-const stripePromise = loadStripe(
-  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-);
+const stripePromise = loadStripe(publishableKey);
 
 const Home = () => {
   const amount = 25.99;
